@@ -1,11 +1,16 @@
 
 {% extends "partials/base.html" %}
+{% comment %} current template is based on another template called partials/base.html.  {% endcomment %}
+{% comment %} Tells Django to enable the {% static %} tag, which allows us to use reference static files like images, CSS, or JavaScript. {% endcomment %}
 {% load static %}
+{% comment %} This is a Django template block where you put the content that will replace the corresponding block in the base.html template. {% endcomment %}
+{% block content %}
 
 
 
 
- {% block content %}
+
+{% comment %} The outer <svg> element is hidden and serves as a sprite sheet {% endcomment %}
 <body class="homepage">
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
     <defs>
@@ -39,6 +44,7 @@
           <path d="M8 2v4m8-4v4M2 10h20" />
         </g>
       </symbol>
+
       <symbol xmlns="http://www.w3.org/2000/svg" id="shopping-bag" viewBox="0 0 24 24">
         <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
           <path
@@ -649,119 +655,66 @@
         <a href="index.html" class="btn-link">View All Products</a>
       </div>
 
-      {% for product in products %}
-        <div class="swiper product-swiper open-up" data-aos="zoom-out">
-          <div class="swiper-wrapper d-flex">
+      <div class="swiper product-swiper open-up" data-aos="zoom-out">
+        <div class="swiper-wrapper d-flex">
+          {% for product in products %}
             <div class="swiper-slide">
               <div class="product-item image-zoom-effect link-effect">
                 <div class="image-holder position-relative">
-                  <a href="index.html">
-                    <img src="{{ 'p.image.url'}}" alt="categories" class="product-image img-fluid">
+                  <a href="#">
+                    {% if product.image %}
+                      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image img-fluid">
+                    {% else %}
+                      <img src="{% static 'images/product-item-1.jpg' %}" alt="{{ product.name }}" class="product-image img-fluid">
+                    {% endif %}
                   </a>
-                  <a href="index.html" class="btn-icon btn-wishlist">
+                  <a href="#" class="btn-icon btn-wishlist">
                     <svg width="24" height="24" viewBox="0 0 24 24">
                       <use xlink:href="#heart"></use>
                     </svg>
                   </a>
                   <div class="product-content">
                     <h5 class="element-title text-uppercase fs-5 mt-3">
-                      <a href="index.html">Dark florish onepiece</a>
+                      <a href="#">{{ product.name }}</a>
+                    </h5>
+                    <a href="#" class="text-decoration-none" data-after="Add to cart">
+                      <span>{% if product.price %}${{ product.price }}{% else %}$0.00{% endif %}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% empty %}
+            <div class="swiper-slide">
+              <div class="product-item image-zoom-effect link-effect">
+                <div class="image-holder position-relative">
+                  <a href="#">
+                    <img src="{% static 'images/product-item-1.jpg' %}" alt="Default product" class="product-image img-fluid">
+                  </a>
+                  <a href="#" class="btn-icon btn-wishlist">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <use xlink:href="#heart"></use>
+                    </svg>
+                  </a>
+                  <div class="product-content">
+                    <h5 class="element-title text-uppercase fs-5 mt-3">
+                      <a href="#">Sample Product</a>
                     </h5>
                     <a href="#" class="text-decoration-none" data-after="Add to cart"><span>$95.00</span></a>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="swiper-slide">
-              <div class="product-item image-zoom-effect link-effect">
-                <div class="image-holder position-relative">
-                  <a href="index.html">
-                    <img src="{% static 'images/product-item-2.jpg' %}" alt="categories" class="product-image img-fluid">
-                  </a>
-                  <a href="index.html" class="btn-icon btn-wishlist">
-                    <svg width="24" height="24" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg>
-                  </a>
-                  <div class="product-content">
-                    <h5 class="text-uppercase fs-5 mt-3">
-                      <a href="index.html">Baggy Shirt</a>
-                    </h5>
-                    <a href="#" class="text-decoration-none" data-after="Add to cart"><span>$55.00</span></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="product-item image-zoom-effect link-effect">
-                <div class="image-holder position-relative">
-                  <a href="index.html">
-                    <img src="{% static 'images/product-item-3.jpg' %}" alt="categories" class="product-image img-fluid">
-                  </a>
-                  <a href="index.html" class="btn-icon btn-wishlist">
-                    <svg width="24" height="24" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg>
-                  </a>
-                  <div class="product-content">
-                    <h5 class="text-uppercase fs-5 mt-3">
-                      <a href="index.html">Cotton off-white shirt</a>
-                    </h5>
-                    <a href="#" class="text-decoration-none" data-after="Add to cart"><span>$65.00</span></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="product-item image-zoom-effect link-effect">
-                <div class="image-holder position-relative">
-                  <a href="index.html">
-                    <img src="{% static 'images/product-item-4.jpg' %}" alt="categories" class="product-image img-fluid">
-                  </a>
-                  <a href="index.html" class="btn-icon btn-wishlist">
-                    <svg width="24" height="24" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg>
-                  </a>
-                  <div class="product-content">
-                    <h5 class="text-uppercase fs-5 mt-3">
-                      <a href="index.html">Crop sweater</a>
-                    </h5>
-                    <a href="#" class="text-decoration-none" data-after="Add to cart"><span>$50.00</span></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="swiper-slide">
-              <div class="product-item image-zoom-effect link-effect">
-                <div class="image-holder position-relative">
-                  <a href="index.html">
-                    <img src="{% static 'images/product-item-10.jpg' %}" alt="categories" class="product-image img-fluid">
-                  </a>
-                  <a href="index.html" class="btn-icon btn-wishlist">
-                    <svg width="24" height="24" viewBox="0 0 24 24">
-                      <use xlink:href="#heart"></use>
-                    </svg>
-                  </a>
-                  <div class="product-content">
-                    <h5 class="text-uppercase fs-5 mt-3">
-                      <a href="index.html">Crop sweater</a>
-                    </h5>
-                    <a href="#" class="text-decoration-none" data-after="Add to cart"><span>$70.00</span></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-pagination"></div>
+          {% endfor %}
         </div>
-        <div class="icon-arrow icon-arrow-left"><svg width="50" height="50" viewBox="0 0 24 24">
-            <use xlink:href="#arrow-left"></use>
-          </svg></div>
-        <div class="icon-arrow icon-arrow-right"><svg width="50" height="50" viewBox="0 0 24 24">
-            <use xlink:href="#arrow-right"></use>
-          </svg></div>
-      {% endfor %}
+        <div class="swiper-pagination"></div>
+      </div>
+      <div class="icon-arrow icon-arrow-left"><svg width="50" height="50" viewBox="0 0 24 24">
+          <use xlink:href="#arrow-left"></use>
+        </svg></div>
+      <div class="icon-arrow icon-arrow-right"><svg width="50" height="50" viewBox="0 0 24 24">
+          <use xlink:href="#arrow-right"></use>
+        </svg></div>
     </div>
 
   </section>
@@ -797,133 +750,60 @@
         <h4 class="text-uppercase">Best Selling Items</h4>
         <a href="index.html" class="btn-link">View All Products</a>
       </div>
-    {% for p in products %}
       <div class="swiper product-swiper open-up" data-aos="zoom-out">
         <div class="swiper-wrapper d-flex">
-          <div class="swiper-slide">
-            <div class="product-item image-zoom-effect link-effect">
-              <div class="image-holder">
-                <a href="index.html">
-                  <img src="{% static 'images/product-item-4.jpg' %}" alt="categories" class="product-image img-fluid">
-                </a>
-                <a href="index.html" class="btn-icon btn-wishlist">
-                  <svg width="24" height="24" viewBox="0 0 24 24">
-                    <use xlink:href="#heart"></use>
-                  </svg>
-                </a>
-                <div class="product-content">
-                  <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="index.html">Dark florish onepiece</a>
-                  </h5>
-                  <a href="index.html" class="text-decoration-none" data-after="Add to cart"><span>$95.00</span></a>
+          {% for product in products %}
+            <div class="swiper-slide">
+              <div class="product-item image-zoom-effect link-effect">
+                <div class="image-holder">
+                  <a href="#">
+                    {% if product.image %}
+                      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image img-fluid">
+                    {% else %}
+                      <img src="{% static 'images/product-item-4.jpg' %}" alt="{{ product.name }}" class="product-image img-fluid">
+                    {% endif %}
+                  </a>
+                  <a href="#" class="btn-icon btn-wishlist">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <use xlink:href="#heart"></use>
+                    </svg>
+                  </a>
+                  <div class="product-content">
+                    <h5 class="text-uppercase fs-5 mt-3">
+                      <a href="#">{{ product.name }}</a>
+                    </h5>
+                    <a href="#" class="text-decoration-none" data-after="Add to cart">
+                      <span>{% if product.price %}${{ product.price }}{% else %}$0.00{% endif %}</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="product-item image-zoom-effect link-effect">
-              <div class="image-holder">
-                <a href="index.html">
-                  <img src="{% static 'images/product-item-3.jpg' %}" alt="product" class="product-image img-fluid">
-                </a>
-                <a href="index.html" class="btn-icon btn-wishlist">
-                  <svg width="24" height="24" viewBox="0 0 24 24">
-                    <use xlink:href="#heart"></use>
-                  </svg>
-                </a>
-                <div class="product-content">
-                  <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="index.html">Baggy Shirt</a>
-                  </h5>
-                  <a href="index.html" class="text-decoration-none" data-after="Add to cart"><span>$55.00</span></a>
+          {% empty %}
+            <div class="swiper-slide">
+              <div class="product-item image-zoom-effect link-effect">
+                <div class="image-holder">
+                  <a href="#">
+                    <img src="{% static 'images/product-item-4.jpg' %}" alt="Default product" class="product-image img-fluid">
+                  </a>
+                  <a href="#" class="btn-icon btn-wishlist">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <use xlink:href="#heart"></use>
+                    </svg>
+                  </a>
+                  <div class="product-content">
+                    <h5 class="text-uppercase fs-5 mt-3">
+                      <a href="#">Sample Product</a>
+                    </h5>
+                    <a href="#" class="text-decoration-none" data-after="Add to cart"><span>$95.00</span></a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="product-item image-zoom-effect link-effect">
-              <div class="image-holder">
-                <a href="index.html">
-                  <img src="{% static 'images/product-item-5.jpg' %}" alt="categories" class="product-image img-fluid">
-                </a>
-                <a href="index.html" class="btn-icon btn-wishlist">
-                  <svg width="24" height="24" viewBox="0 0 24 24">
-                    <use xlink:href="#heart"></use>
-                  </svg>
-                </a>
-                <div class="product-content">
-                  <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="index.html">Cotton off-white shirt</a>
-                  </h5>
-                  <a href="index.html" class="text-decoration-none" data-after="Add to cart"><span>$65.00</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="product-item image-zoom-effect link-effect">
-              <div class="image-holder">
-                <a href="index.html">
-                  <img src="{% static 'images/product-item-6.jpg' %}" alt="categories" class="product-image img-fluid">
-                </a>
-                <a href="index.html" class="btn-icon btn-wishlist">
-                  <svg width="24" height="24" viewBox="0 0 24 24">
-                    <use xlink:href="#heart"></use>
-                  </svg>
-                </a>
-                <div class="product-content">
-                  <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="index.html">Handmade crop sweater</a>
-                  </h5>
-                  <a href="index.html" class="text-decoration-none" data-after="Add to cart"><span>$50.00</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="product-item image-zoom-effect link-effect">
-              <div class="image-holder">
-                <a href="index.html">
-                  <img src="{% static 'images/product-item-9.jpg' %}" alt="categories" class="product-image img-fluid">
-                </a>
-                <a href="index.html" class="btn-icon btn-wishlist">
-                  <svg width="24" height="24" viewBox="0 0 24 24">
-                    <use xlink:href="#heart"></use>
-                  </svg>
-                </a>
-                <div class="product-content">
-                  <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="index.html">Dark florish onepiece</a>
-                  </h5>
-                  <a href="index.html" class="text-decoration-none" data-after="Add to cart"><span>$70.00</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="swiper-slide">
-            <div class="product-item image-zoom-effect link-effect">
-              <div class="image-holder">
-                <a href="index.html">
-                  <img src="{% static 'images/product-item-10.jpg' %}" alt="categories" class="product-image img-fluid">
-                </a>
-                <a href="index.html" class="btn-icon btn-wishlist">
-                  <svg width="24" height="24" viewBox="0 0 24 24">
-                    <use xlink:href="#heart"></use>
-                  </svg>
-                </a>
-                <div class="product-content">
-                  <h5 class="text-uppercase fs-5 mt-3">
-                    <a href="index.html">Cotton off-white shirt</a>
-                  </h5>
-                  <a href="index.html" class="text-decoration-none" data-after="Add to cart"><span>$70.00</span></a>
-                </div>
-              </div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
         <div class="swiper-pagination"></div>
-      
-      {% endfor %}</div>
+      </div>
 
       <div class="icon-arrow icon-arrow-left"><svg width="50" height="50" viewBox="0 0 24 24">
           <use xlink:href="#arrow-left"></use>
