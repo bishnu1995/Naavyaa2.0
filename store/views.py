@@ -13,4 +13,5 @@ def index(request):
     print (products)
     # Render the 'index.html' template with the products context
     # {'products': products} → This is the context dictionary that will be passed to the HTML template
-    return render (request, 'store/index.html', {'products': products})
+    # We are sayig that the template should have access to a variable named 'products' which contains the filtered product records
+    return render (request, 'store/index.html', {'products': products}) 
